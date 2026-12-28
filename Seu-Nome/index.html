@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seu-Nome</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- CABEÇALHO: Clicar na logo volta para a tela inicial -->
+    <header class="navbar">
+        <div class="logo-container" id="btn-home" title="Voltar ao Início">
+            <div class="logo">Seu<span>Nome</span></div>
+        </div>
+        <input type="text" id="campo-busca" placeholder="Buscar no catálogo...">
+    </header>
+
+    <!-- BOTÃO VOLTAR + MENU DE GÊNEROS (Aparece ao entrar em uma categoria) -->
+    <div id="barra-navegacao-cat" class="barra-cat oculto">
+        <button id="btn-voltar" class="btn-voltar">← Voltar ao Início</button>
+        <nav class="filtros-container" id="menu-generos"></nav>
+    </div>
+
+    <main class="container">
+        
+        <!-- SEÇÃO 1: VITRINE DE DESTAQUES (Tela Inicial) -->
+        <section id="secao-destaques">
+            <h2 class="titulo-bloco">Em Destaque</h2>
+            <div class="grade-animes" id="catalogo-destaques"></div>
+        </section>
+
+        <!-- SEÇÃO 2: BANNERS DE CATEGORIAS (Ficam abaixo dos destaques na Tela Inicial) -->
+        <section id="secao-banners" class="secao-banners">
+            <h2 class="titulo-bloco">Explorar Categorias</h2>
+            <div class="grid-banners">
+                <div class="banner-card banner-animes" data-cat="animes">
+                    <span class="banner-tag">CATÁLOGO</span>
+                    <h3>Animes</h3>
+                    <p>Shounen, Isekai, Ação e mais</p>
+                </div>
+
+                <div class="banner-card banner-filmes" data-cat="filmes">
+                    <span class="banner-tag">CINEMA</span>
+                    <h3>Filmes</h3>
+                    <p>Lançamentos e clássicos</p>
+                </div>
+
+                <div class="banner-card banner-series" data-cat="series">
+                    <span class="banner-tag">MARATONA</span>
+                    <h3>Séries</h3>
+                    <p>Temporadas completas</p>
+                </div>
+
+                <div class="banner-card banner-adulto" data-cat="adulto">
+                    <span class="banner-tag">RESTRITO</span>
+                    <h3>+18</h3>
+                    <p>Conteúdo adulto separado</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: CATÁLOGO FILTRADO (Aparece ao clicar em um banner ou pesquisar) -->
+        <section id="secao-catalogo-filtrado" class="oculto">
+            <h2 id="titulo-secao" class="titulo-bloco">Catálogo</h2>
+            <div class="grade-animes" id="catalogo"></div>
+        </section>
+
+    </main>
+
+    <!-- JANELA DO PLAYER (MODAL) -->
+    <div id="modal-player" class="modal oculto">
+        <div class="modal-conteudo">
+            <span id="fechar-modal" class="botao-fechar">&times;</span>
+            
+            <div class="video-wrapper">
+                <video id="player-video" controls>
+                    Seu navegador não suporta vídeos.
+                </video>
+            </div>
+
+            <div class="info-anime">
+                <h2 id="modal-titulo">Nome do Título</h2>
+                <p id="modal-sinopse">Sinopse...</p>
+                
+                <h3>Episódios</h3>
+                <div id="lista-episodios" class="episodios-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
